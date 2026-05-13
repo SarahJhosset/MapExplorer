@@ -6,13 +6,28 @@ import kotlinx.serialization.Serializable
 sealed class NavRoute {
 
     @Serializable
-    object Dollar: NavRoute()
+    object Login : NavRoute()
 
     @Serializable
-    object Login: NavRoute()
+    object Register : NavRoute()
+
+    // Contenedor principal con bottom nav
+    @Serializable
+    object Main : NavRoute()
+
+    // Las 4 secciones del juego
+    @Serializable
+    object Map : NavRoute()        // Mapa principal
 
     @Serializable
-    object Register: NavRoute()
+    object Social : NavRoute()     // Espacio Social
 
+    @Serializable
+    object Rewards : NavRoute()    // Recompensas
 
+    @Serializable
+    object Community : NavRoute()  // Comunidad
+
+    @Serializable
+    object Profile : NavRoute()    // Perfil
 }

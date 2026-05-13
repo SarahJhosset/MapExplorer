@@ -8,30 +8,26 @@ import androidx.compose.runtime.remember
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.ucb.mapexplorer.auth.presentation.login.screen.LoginScreen
 import com.ucb.mapexplorer.auth.presentation.register.screen.RegisterScreen
-import com.ucb.mapexplorer.dollar.presentation.screen.DollarScreen
 
 @Composable
 fun AppNavHost() {
 
     val navController = rememberNavController()
-    val snackbarHostState = remember { SnackbarHostState() }//agregar para el manejo de errores
+    val snackbarHostState = remember { SnackbarHostState() }
 
-    Scaffold(//manejo de errores
+    Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) {
-        NavHost(navController = navController, startDestination = NavRoute.Login) {
-            composable<NavRoute.Dollar> {
-                DollarScreen()
+        NavHost(
+            navController = navController,
+            startDestination = NavRoute.Login
+        ) {
+            composable<NavRoute.Login> {
+                LoginScreen(navController = navController)
             }
 
-            composable<NavRoute.Login> {
-                LoginScreen(
-                    navController = navController
-                )
-            }
             composable<NavRoute.Register> {
                 RegisterScreen(
                     navController = navController,
@@ -39,6 +35,10 @@ fun AppNavHost() {
                 )
             }
 
+            // 👇 Después del login exitoso se navega aquí
+            composable<NavRoute.Main> {
+                MainScreen()
+            }
         }
     }
 }

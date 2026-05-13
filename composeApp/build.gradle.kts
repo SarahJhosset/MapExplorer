@@ -1,4 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -125,6 +124,7 @@ dependencies {
     implementation(libs.kotlinx.datetime)
     implementation(libs.firebase.config)
     implementation(libs.firebase.messaging)
+    implementation(libs.compose.icons.extended)
 
     debugImplementation(libs.compose.uiTooling)
 
